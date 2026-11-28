@@ -371,7 +371,13 @@
     });
   }
   function history() {
-    return msgs.slice(-6).map(function (m) { return { role: m.role, content: String(m.content || '').slice(0, 1200) }; });
+    return msgs.slice(-6).map(function (m) {
+      var o = { role: m.role, content: String(m.content || '').slice(0, 1200) };
+      if (m.role !== 'user' && m.sources && m.sources.length) {   // which posts the last answer came from, so "how to apply?" stays on that topic
+        o.src = m.sources.slice(0, 4).map(function (x) { return String(x.url || '').slice(0, 300); });
+      }
+      return o;
+    });
   }
 
   /* ---------- sending ---------- */
